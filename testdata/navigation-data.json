@@ -1,0 +1,31 @@
+{
+  "suite": "Navigation Flow",
+  "testCases": [
+    {
+      "id": "NAV-001",
+      "description": "Verify navigation from welcome page to worker login flow",
+      "startAt": "/",
+      "clickRole": "worker",
+      "expectedUrlPattern": "/login\\?role=worker"
+    },
+    {
+      "id": "NAV-002",
+      "description": "Verify navigation from welcome page to admin login flow",
+      "startAt": "/",
+      "clickRole": "admin",
+      "expectedUrlPattern": "/login\\?role=admin"
+    },
+    {
+      "id": "NAV-003",
+      "description": "Verify login → register → login navigation flow works correctly",
+      "flow": ["login-to-register", "register-to-login"]
+    },
+    {
+      "id": "NAV-009",
+      "description": "Verify final URL matches expected navigation outcome for worker flow",
+      "startAt": "/",
+      "clickRole": "worker",
+      "expectedUrlContains": "role=worker"
+    }
+  ]
+}

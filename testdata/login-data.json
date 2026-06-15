@@ -1,0 +1,111 @@
+{
+  "suite": "Login Page",
+  "testCases": [
+    {
+      "id": "LOG-001",
+      "description": "Verify login page elements are visible for worker role",
+      "role": "worker",
+      "expectedElements": [
+        ".login-card",
+        "#username",
+        "#password",
+        "button.login-button"
+      ]
+    },
+    {
+      "id": "LOG-002",
+      "description": "Verify login page elements are visible for admin role",
+      "role": "admin",
+      "expectedElements": [
+        ".login-card",
+        "#username",
+        "#password",
+        "button.login-button"
+      ]
+    },
+    {
+      "id": "LOG-003",
+      "description": "Verify role badge displays correct text for worker role",
+      "role": "worker",
+      "expectedBadgeText": "Team Member"
+    },
+    {
+      "id": "LOG-004",
+      "description": "Verify role badge displays correct text for admin role",
+      "role": "admin",
+      "expectedBadgeText": "Admin"
+    },
+    {
+      "id": "LOG-005",
+      "description": "Verify user is redirected to dashboard when accessing login directly while logged in",
+      "role": "worker",
+      "action": "direct-dashboard",
+      "targetUrl": "/login?role=worker",
+      "shouldRedirectTo": "/worker-dashboard",
+      "loginFirst": {
+        "role": "worker"
+      }
+    },
+    {
+      "id": "LOG-006",
+      "description": "Verify register link navigates to register page",
+      "role": "worker",
+      "action": "register-link",
+      "expectedUrlPattern": "/register\\?role=worker"
+    },
+    {
+      "id": "LOG-007",
+      "description": "Verify back to welcome link returns user to home page",
+      "role": "worker",
+      "action": "welcome-link",
+      "expectedUrlPattern": "/$"
+    },
+    {
+      "id": "LOG-008",
+      "description": "Verify user can successfully log in with valid worker credentials",
+      "role": "worker",
+      "auth": true,
+      "username": "111",
+      "password": "111",
+      "expectedUrlPattern": "/worker-dashboard",
+      "requiresBackend": true
+    },
+    {
+      "id": "LOG-009",
+      "description": "Verify user stays on login page when credentials are empty",
+      "role": "worker",
+      "auth": true,
+      "username": "",
+      "password": "",
+      "shouldStayOnLogin": true
+    },
+    {
+      "id": "LOG-010",
+      "description": "Verify error message appears for invalid login attempt",
+      "role": "worker",
+      "auth": true,
+      "username": "invalid_user_xyz_999",
+      "password": "wrong_pass_999",
+      "expectError": true,
+      "requiresBackend": true
+    },
+    {
+      "id": "LOG-011",
+      "description": "Verify unauthenticated user is redirected away from worker dashboard",
+      "role": "worker",
+      "action": "direct-dashboard",
+      "targetUrl": "/worker-dashboard",
+      "shouldRedirectTo": "/"
+    },
+    {
+      "id": "LOG-012",
+      "description": "Verify user is redirected to expected URL after successful worker login",
+      "role": "worker",
+      "auth": true,
+      "username": "111",
+      "password": "111",
+      "expectedUrlPattern": "/worker-dashboard",
+      "requiresBackend": true
+    }
+  ]
+}

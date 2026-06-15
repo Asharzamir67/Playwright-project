@@ -1,0 +1,93 @@
+{
+  "suite": "Register Page",
+  "testCases": [
+    {
+      "id": "REG-001",
+      "description": "Verify register page elements are visible for worker role",
+      "role": "worker",
+      "expectedElements": [
+        ".login-card",
+        "#reg-username",
+        "#reg-password",
+        "button.login-button"
+      ]
+    },
+    {
+      "id": "REG-002",
+      "description": "Verify register page elements are visible for admin role",
+      "role": "admin",
+      "expectedElements": [
+        ".login-card",
+        "#reg-username",
+        "#reg-password",
+        "button.login-button"
+      ]
+    },
+    {
+      "id": "REG-003",
+      "description": "Verify role badge displays correct text for worker on register page",
+      "role": "worker",
+      "expectedBadgeText": "Team Member"
+    },
+    {
+      "id": "REG-004",
+      "description": "Verify role badge displays correct text for admin on register page",
+      "role": "admin",
+      "expectedBadgeText": "Admin"
+    },
+    {
+      "id": "REG-005",
+      "description": "Verify user is redirected to dashboard when accessing register page directly while logged in",
+      "role": "worker",
+      "action": "direct-access-while-logged-in",
+      "targetUrl": "/register?role=worker",
+      "shouldRedirectTo": "/worker-dashboard",
+      "loginFirst": {
+        "role": "worker"
+      }
+    },
+    {
+      "id": "REG-006",
+      "description": "Verify login link navigates back to login page",
+      "role": "worker",
+      "action": "login-link",
+      "expectedUrlPattern": "/login\\?role=worker"
+    },
+    {
+      "id": "REG-007",
+      "description": "Verify back to welcome link returns user to home page",
+      "role": "worker",
+      "action": "welcome-link",
+      "expectedUrlPattern": "/$"
+    },
+    {
+      "id": "REG-008",
+      "description": "Verify user can successfully register with valid credentials",
+      "role": "worker",
+      "auth": true,
+      "username": "testuser_auto",
+      "password": "TestPass@123",
+      "expectedUrlPattern": "/login",
+      "requiresBackend": true
+    },
+    {
+      "id": "REG-009",
+      "description": "Verify user stays on register page after invalid registration attempt",
+      "role": "worker",
+      "auth": true,
+      "username": "",
+      "password": "",
+      "shouldStayOnRegister": true
+    },
+    {
+      "id": "REG-010",
+      "description": "Verify error message appears for failed registration",
+      "role": "worker",
+      "auth": true,
+      "username": "a",
+      "password": "b",
+      "expectError": true,
+      "requiresBackend": true
+    }
+  ]
+}

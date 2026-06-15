@@ -1,0 +1,20 @@
+{
+  "suite": "Admin Login Flow",
+  "testCases": [
+    {
+      "id": "ADM-011",
+      "description": "Verify admin can log in via UI (Welcome -> Admin -> Login) and reach admin dashboard",
+      "useCredentialsFrom": "admin",
+      "expectedUrlPattern": "/admin-dashboard",
+      "requiresBackend": true
+    },
+    {
+      "id": "ADM-012",
+      "description": "Verify error message appears for invalid admin login attempt",
+      "username": "invalid_admin_xyz",
+      "password": "wrong_pass_999",
+      "expectError": true,
+      "requiresBackend": true
+    }
+  ]
+}

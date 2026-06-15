@@ -1,0 +1,31 @@
+{
+  "name": "sealant-detection-playwright",
+  "version": "1.0.0",
+  "description": "Playwright E2E test suite for Sealant Detection System",
+  "type": "module",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:ui": "npx playwright test --ui",
+    "test:login": "npx playwright test tests/login.spec.js",
+    "test:navigation": "npx playwright test tests/navigation.spec.js",
+    "test:processing": "npx playwright test tests/processingResults.spec.js",
+    "test:register": "npx playwright test tests/register.spec.js",
+    "test:welcome": "npx playwright test tests/welcome.spec.js",
+    "test:worker": "npx playwright test tests/workerDashboard.spec.js",
+    "test:admin": "npx playwright test tests/adminDashboard.spec.js",
+    "test:report": "npx playwright show-report",
+    "allure:generate": "npx allure generate allure-results --clean -o allure-report",
+    "allure:open": "npx allure open allure-report",
+    "allure:serve": "npx allure serve allure-results",
+    "allure:report": "npm run allure:generate && npm run allure:open"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "allure-commandline": "^2.29.0",
+    "allure-playwright": "^3.10.0"
+  }
+}
